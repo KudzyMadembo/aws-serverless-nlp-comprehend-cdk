@@ -1,0 +1,13 @@
+# Executive Summary
+
+This project implements a serverless cloud computing solution on AWS for automated customer review analysis. The system receives user reviews through a secure API, performs immediate sentiment classification, and executes deeper asynchronous NLP enrichment to support analytics and decision-making. The architecture is designed to demonstrate practical use of managed AWS services while applying core cloud principles such as scalability, security, modularity, and observability.
+
+At the ingestion layer, Amazon API Gateway provides the REST interface, while Amazon Cognito enforces authenticated access. AWS WAF adds an application security control to protect the public API surface. Incoming requests are processed by a backend AWS Lambda function, which invokes Amazon Comprehend sentiment analysis and stores results in Amazon DynamoDB. This enables near real-time classification of reviews and persistence of structured records.
+
+For downstream analytics, the architecture uses event-driven processing. DynamoDB Streams emits insert events that trigger an analysis Lambda function. This function applies additional Comprehend batch operations (entity and syntax extraction) and publishes enriched records to Amazon Kinesis Data Streams. Amazon Kinesis Data Firehose then delivers transformed data into Amazon S3, forming a lightweight data lake layer suitable for analytics workloads.
+
+To support querying and business intelligence, AWS Glue Data Catalog defines schema metadata over S3 datasets, and Amazon Athena provides serverless SQL querying with reusable named queries. Amazon QuickSight integration is enabled through IAM role provisioning, supporting dashboard creation for sentiment and language insight reporting. Operational monitoring is implemented using Amazon CloudWatch dashboards and alarms, with Amazon SNS notifications for alert delivery.
+
+The full environment is provisioned using AWS CDK, ensuring infrastructure reproducibility and clear architectural organization across multiple stacks. This implementation demonstrates technical competence in cloud-native design by separating latency-sensitive user operations from asynchronous analytics tasks, improving both responsiveness and maintainability.
+
+Overall, the project fulfills cloud computing learning objectives by combining multiple AWS services into a coherent real-world solution. It highlights practical skills in secure API design, serverless data processing, event-driven integration, and operational governance. It also reflects awareness of cost control in educational contexts by emphasizing controlled test traffic and environment teardown after demonstrations.

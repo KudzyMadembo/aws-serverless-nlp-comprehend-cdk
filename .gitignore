@@ -1,0 +1,31 @@
+!jest.config.js
+node_modules
+
+# Local CDK config (account ID, SNS email, profile) — use app-config-dev.example.json
+config/app-config-dev.json
+
+# Large local exports (e.g. docker save)
+*.tar
+*.tar.gz
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# CDK asset staging directory
+.cdk.staging
+cdk.out
+
+# python
+**/*.pyc
+__pycache__
+.codes/**/__pycache__/
+.codes/**/.pytest_cache/
+
+# vsc
+**/.DS_Store
+.vscode/**
+
+# lambda layer for python
+codes/lambda/**/python
